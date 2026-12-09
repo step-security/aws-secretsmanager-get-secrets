@@ -1,13 +1,14 @@
 {
-  "name": "aws-secretsmanager-get-secrets",
-  "version": "3.0.2",
+  "name": "@step-security/aws-secretsmanager-get-secrets",
+  "private": true,
+  "version": "4.0.0",
   "description": "GitHub action for retrieving secrets from AWS Secrets Manager",
   "main": "dist/index.js",
   "scripts": {
     "test": "npm run lint && jest --coverage --verbose __tests__",
     "lint": "eslint src/**.ts",
     "fix": "eslint src/** --fix",
-    "build": "tsc && ncc build ./src/index.ts --source-map --license licenses.txt && ncc build ./src/cleanup.ts -o dist/cleanup"
+    "build": "tsc && ncc build ./src/index.ts --source-map -e pac-proxy-agent -e socks-proxy-agent && ncc build ./src/cleanup.ts -o dist/cleanup && generate-license-file --config .generatelicensefile.json"
   },
   "repository": {
     "type": "git",
@@ -20,6 +21,7 @@
     "Actions"
   ],
   "author": "step-security",
+  "publisher": "step-security",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/step-security/aws-secretsmanager-get-secrets/issues"
@@ -28,7 +30,9 @@
   "dependencies": {
     "@actions/core": "^2.0.0",
     "@aws-sdk/client-secrets-manager": "^3.606.0",
-    "axios": "^1.20.0"
+    "@smithy/node-http-handler": "^4.14.2",
+    "proxy-agent": "^8.0.2",
+    "axios": "^1.22.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.4",
@@ -41,7 +45,15 @@
     "aws-sdk-client-mock": "^4.0.1",
     "aws-sdk-client-mock-jest": "^4.0.1",
     "eslint": "^10.0.2",
+    "generate-license-file": "^4.2.5",
     "jest": "^30.0.0",
     "ts-jest": "^29.1.5"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.1"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
   }
 }
