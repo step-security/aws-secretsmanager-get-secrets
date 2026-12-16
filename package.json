@@ -49,9 +49,6 @@
     "jest": "^30.0.0",
     "ts-jest": "^29.1.5"
   },
-  "overrides": {
-    "basic-ftp": "^6.2.1"
-  },
   "engines": {
     "node": ">=24",
     "npm": ">=11"
